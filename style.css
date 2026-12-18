@@ -738,3 +738,84 @@ nav a,
     display: none;
   }
 }
+/* === Aryamehr Fix v6: Mobile Header Stack, Bigger Brand & Black Borders === */
+@media (max-width: 768px) {
+  header,
+  .header,
+  .site-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding-bottom: 0 !important;
+  }
+
+  header a[href="#"],
+  header .brand,
+  header .logo,
+  header > *:first-child {
+    font-size: 1.35rem !important;
+    line-height: 1.25 !important;
+  }
+
+  header nav,
+  nav,
+  .nav-links,
+  .menu {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    overflow-x: auto !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+    padding: 8px 10px !important;
+    border-top: 2px solid #111111 !important;
+    border-bottom: 2px solid #111111 !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+  }
+}
+/* === Aryamehr Services Templates Only === */
+#services .services-templates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+#services .service-template-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 2px solid #111111;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #111111;
+  overflow: hidden;
+}
+
+#services .service-template-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+#services .service-template-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#services .service-template-info {
+  padding: 14px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#services .service-template-info h3,
+#services .service-template-info p {
+  margin: 0;
+}

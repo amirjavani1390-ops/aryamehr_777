@@ -642,3 +642,40 @@ html, body {
     text-align: center !important;
   }
 }
+/* === Aryamehr Fix v3: Full Borders, Shadow & Side Peek === */
+@media (max-width: 768px) {
+  [class*="pricing"],
+  [class*="plans"],
+  [class*="cards"],
+  .pricing-grid,
+  .cards-grid {
+    padding-left: 14vw !important;
+    padding-right: 14vw !important;
+    padding-top: 14px !important;
+    padding-bottom: 24px !important;
+    overflow-y: visible !important;
+    gap: 18px !important;
+  }
+
+  [class*="pricing"] > *,
+  [class*="plans"] > *,
+  [class*="cards"] > *,
+  .pricing-card,
+  .card {
+    flex: 0 0 72vw !important;
+    width: 72vw !important;
+    max-width: 280px !important;
+    min-width: 230px !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 6px 12px !important;
+    box-sizing: border-box !important;
+  }
+}
+/* === Aryamehr Hero Fix: Hide Bottom Box Only === */
+.hero-mockup > *:last-child,
+[class*="mockup"] > *:last-child {
+  display: none !important;
+}

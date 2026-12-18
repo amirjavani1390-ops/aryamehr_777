@@ -596,3 +596,28 @@ html, body {
     clear: both !important;
   }
 }
+/* === Aryamehr Add-on: Smaller 3:4 Card & Footer Below === */
+@media (max-width: 768px) {
+  [class*="pricing"] > *,
+  [class*="plans"] > *,
+  [class*="cards"] > *,
+  .pricing-card,
+  .card {
+    flex: 0 0 74vw !important;
+    width: 74vw !important;
+    max-width: 310px !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 24px !important;
+  }
+
+  footer {
+    position: relative !important;
+    display: block !important;
+    clear: both !important;
+    width: 100% !important;
+    margin-top: 32px !important;
+    text-align: center !important;
+  }
+}

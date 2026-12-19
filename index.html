@@ -260,20 +260,95 @@
           <div class="direct-links">
             <a href="tel:09361675277" class="btn btn-primary"> پیام بگذارید:09000000000</a>
             <a href="https://t.me/A_R_Y_A_M_E_H_R_909" target="_blank" rel="noopener" class="btn btn-dark">پیام در تلگرام</a>
-          </div>
-        </div>
+       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;">
+    <a href="tel:09361675277" style="text-align:center;padding:10px;border:2px solid #222;border-radius:8px;text-decoration:none;color:#111;font-weight:700;">تماس</a>
+    <a id="amWa" href="https://wa.me/989361675277" target="_blank" rel="noopener" style="text-align:center;padding:10px;border:2px solid #222;border-radius:8px;text-decoration:none;color:#111;font-weight:700;">واتساپ</a>
+    <a id="amTg" href="https://t.me/ARYAMEHR_909" target="_blank" rel="noopener" style="text-align:center;padding:10px;border:2px solid #222;border-radius:8px;text-decoration:none;color:#111;font-weight:700;">تلگرام</a>
+  </div>
+</div>
 
-        <form class="contact-form" id="orderForm">
-          <input type="text" name="name" placeholder="نام و نام خانوادگی:" required />
-          <input type="tel" name="phone" placeholder="  :شماره تماس " required />
-        <select name="service">
-            <option value="معرفی خدمات">پکیج ساده معرفی خدمات (10 تا 15 میلیون)</option>
-            <option value="طراحی حرفه‌ای و سئو">طراحی حرفه‌ای تر + سئو (15 تا 25 میلیون)</option>
-            <option value="فروشگاه آنلاین">فروشگاه آنلاین (25 میلیون به بالا )</option>
-          </select>
-          <textarea name="message" rows="3" placeholder="توضیح کوتاه درباره سایت مورد نظرتان..."></textarea>
-          <button type="submit" class="btn btn-primary full-btn">ارسال درخواست مشاوره</button>
-        </form>
+<script>
+(function () {
+  var form = document.getElementById('amForm');
+  var status = document.getElementById('amStatus');
+  var waLink = document.getElementById('amWa');
+  var tgLink = document.getElementById('amTg');
+  var tgUser = 'ARYAMEHR_909';
+  var waPhone = '989361675277';
+
+  function syncMessengers() {
+    var nameEl = document.getElementById('amName');
+    var phoneEl = document.getElementById('amPhone');
+    var pkgEl = document.getElementById('amPackage');
+    var msgEl = document.getElementById('amMsg');
+
+    var name = nameEl ? nameEl.value.trim() : '';
+    var phone = phoneEl ? phoneEl.value.trim() : '';
+    var pkg = pkgEl ? pkgEl.value : '';
+    var msg = msgEl ? msgEl.value.trim() : '';
+
+    var lines = [
+      'سلام، درخواست مشاوره دارم:',
+      'نام: ' + name,
+      'شماره: ' + phone,
+      'پکیج: ' + pkg,
+      'توضیح: ' + msg
+    ];
+    var encoded = encodeURIComponent(lines.join('\n'));
+
+    if (waLink) {
+      waLink.href = 'https://wa.me/' + waPhone + '?text=' + encoded;
+    }
+    if (tgLink) {
+      tgLink.href = 'https://t.me/' + tgUser + '?text=' + encoded;
+    }
+  }
+
+  ['amName', 'amPhone', 'amPackage', 'amMsg'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', syncMessengers);
+    el.addEventListener('change', syncMessengers);
+  });
+
+  syncMessengers();
+
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (status) {
+      status.style.color = '#222';
+      status.textContent = 'در حال ارسال...';
+    }
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && data.success) {
+          if (status) {
+            status.style.color = '#157347';
+            status.textContent = 'درخواست شما با موفقیت ثبت شد.';
+          }
+          form.reset();
+          syncMessengers();
+        } else if (status) {
+          status.style.color = '#b02a37';
+          status.textContent = 'ارسال انجام نشد؛ کلید Web3Forms را بررسی کنید.';
+        }
+      })
+      .catch(function () {
+        if (status) {
+          status.style.color = '#b02a37';
+          status.textContent = 'خطای شبکه؛ از دکمه‌های واتساپ یا تلگرام استفاده کنید.';
+        }
+      });
+  });
+})();
+</script>
       </div>
     </div>
   </section>
